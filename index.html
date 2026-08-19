@@ -8,6 +8,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@500;700;900&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">-->
 <link rel="stylesheet" href="index.css">
 
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#b23a17">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+
 </head>
 <body>
 
@@ -204,5 +210,15 @@
   </div>
 </div>
 <script src="index.js"></script>
+
+<script>
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js")
+            .then(() => console.log("Service Worker registered"))
+            .catch(error => console.log("Service Worker error:", error));
+    });
+}
+</script>
 </body>
 </html>
