@@ -1,0 +1,310 @@
+:root{
+    --vermilion:#B5292B;
+    --vermilion-dark:#8C1F21;
+    --gold:#D4A017;
+    --gold-light:#EAC55A;
+    --paper:#e6d4b1;
+    --paper-dark:#dbd2bf;
+    --ink:#2A1810;
+    --ink-soft:#5B4636;
+    --green:#1F5E3C;
+    --line:#C9B48C;
+    --danger:#A13333;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(circle at 15% 8%, rgba(181,41,43,0.06), transparent 40%),
+      radial-gradient(circle at 85% 92%, rgba(31,94,60,0.06), transparent 40%),
+      var(--paper);
+    font-family:'Noto Sans Devanagari', sans-serif;
+    color:var(--ink);
+    min-height:100vh;
+  }
+  /* ===== Header ===== */
+  .topband{
+    background:linear-gradient(180deg, var(--vermilion) 0%, var(--vermilion-dark) 100%);
+    color:var(--paper);
+    padding:22px 16px 34px;
+    position:relative;
+    overflow:hidden;
+    text-align:center;
+  }
+  .topband::after{
+    content:"";
+    position:absolute;
+    left:0;right:0;bottom:0;
+    height:14px;
+    background:
+      radial-gradient(circle at 10px 0, transparent 8px, var(--paper) 9px) repeat-x;
+    background-size:20px 14px;
+  }
+  /* ===== Ganpati bappa image, docked to left side of the header, circular crop ===== */
+  .bappa-img{
+    position:absolute;
+    left:clamp(101px, 4vw, 26px);
+    top:50%;
+    transform:translateY(-50%);
+    width:clamp(125px, 9vw, 125px);
+    height:clamp(125px, 9vw, 125px);
+    object-fit:cover;
+    border:3px solid var(--gold-light);
+    border-radius:50%;
+    box-shadow:3px 4px 0 rgba(0,0,0,0.25);
+    background:transparent;
+    z-index:3;
+  }
+  @media (max-width:520px){
+    .bappa-img{
+      position:static;
+      transform:none;
+      display:block;
+      margin:0 auto 8px;
+      width:clamp(58px, 18vw, 84px);
+      height:clamp(58px, 18vw, 84px);
+    }
+  }
+  @media (min-width:521px){
+    .topband{ padding-left:clamp(90px, 14vw, 130px); }
+  }
+  .swastik{
+    font-size:20px;
+    display:block;
+    margin-bottom:4px;
+    color:var(--gold-light);
+    letter-spacing:6px;
+  }
+  .mandal-name{
+    font-family:'Noto Serif Devanagari', serif;
+    font-weight:900;
+    font-size:clamp(2px, 6vw, 38px);
+    margin:0;
+    letter-spacing:0.5px;
+    text-shadow:0 2px 0 rgba(233, 223, 223, 0.15);
+  }
+  .mandal-sub{
+    font-size:13px;
+    margin-top:6px;
+    color:var(--gold-light);
+    letter-spacing:1.5px;
+  }
+  .mandal-editable{
+    background:transparent;
+    border:none;
+    color:inherit;
+    font:inherit;
+    text-align:center;
+    width:100%;
+    outline:none;
+  }
+  .mandal-editable::Placeholder{color:rgba(251,243,227,0.6);}
+
+  /* ===== Tabs ===== */
+  .tabs{
+    display:flex;
+    max-width:720px;
+    margin:-18px auto 0;
+    position:relative;
+    z-index:2;
+    padding:0 16px;
+    gap:8px;
+  }
+  .tab-btn{
+    flex:1;
+    padding:13px 10px;
+    border:2px solid var(--ink);
+    background:var(--gold-light);
+    color:var(--ink);
+    font-family:'Noto Serif Devanagari', serif;
+    font-weight:700;
+    font-size:15px;
+    border-radius:8px 8px 0 0;
+    cursor:pointer;
+    box-shadow:0 3px 0 rgba(0,0,0,0.2);
+    transition:transform .12s ease;
+  }
+  .tab-btn.active{
+    background:var(--paper);
+    border-bottom-color:var(--paper);
+    transform:translateY(2px);
+    box-shadow:none;
+  }
+  .tab-btn:not(.active):hover{ filter:brightness(1.05); }
+
+  .wrap{
+    max-width:720px;
+    margin:0 auto;
+    padding:18px 16px 60px;
+  }
+  .card{
+    background:var(--paper);
+    border:2px solid var(--ink);
+    border-radius:2px 2px 10px 10px;
+    box-shadow:5px 5px 0 rgba(42,24,16,0.12);
+    padding:20px;
+    margin-bottom:20px;
+  }
+  .card h2{
+    font-family:'Noto Serif Devanagari', serif;
+    font-size:20px;
+    margin:0 0 16px;
+    color:var(--vermilion-dark);
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .card h2::before{
+    content:"";
+    width:6px;height:20px;
+    background:var(--gold);
+    display:inline-block;
+    border-radius:2px;
+  }
+
+  .field-row{ display:flex; gap:12px; flex-wrap:wrap; margin-bottom:12px; }
+  .field{ flex:1; min-width:140px; display:flex; flex-direction:column; gap:5px; }
+  .field label{ font-size:12.5px; color:var(--ink-soft); font-weight:600; }
+  .field input, .field select, .field textarea{
+    font-family:inherit;
+    font-size:15px;
+    padding:10px 11px;
+    border:1.5px solid var(--line);
+    border-radius:6px;
+    background:#fff;
+    color:var(--ink);
+    outline:none;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus{
+    border-color:var(--vermilion);
+    box-shadow:0 0 0 3px rgba(181,41,43,0.1);
+  }
+  .field textarea{ resize:vertical; min-height:44px; }
+
+  .btn{
+    font-family:'Noto Serif Devanagari', serif;
+    font-weight:700;
+    font-size:15px;
+    padding:12px 20px;
+    border-radius:7px;
+    border:2px solid var(--ink);
+    cursor:pointer;
+    box-shadow:2px 3px 0 rgba(42,24,16,0.25);
+    transition:transform .08s ease;
+  }
+  .btn:active{ transform:translateY(2px); box-shadow:0 0 0 rgba(0,0,0,0); }
+  .btn-primary{ background:var(--vermilion); color:var(--paper); }
+  .btn-gold{ background:var(--gold); color:var(--ink); }
+  .btn-green{ background:var(--green); color:var(--paper); }
+  .btn-outline{ background:transparent; color:var(--ink); box-shadow:none; border-color:var(--line); }
+  .btn-small{ padding:6px 10px; font-size:12.5px; border-radius:5px; box-shadow:none; }
+  .btn-danger{ background:var(--danger); color:var(--paper); }
+
+  .actions-row{ display:flex; gap:10px; flex-wrap:wrap; margin-top:6px; }
+
+  /* ===== Summary strip ===== */
+  .summary-strip{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(140px, 1fr));
+    gap:10px;
+    margin-bottom:20px;
+  }
+  .stat{
+    background:linear-gradient(155deg, var(--paper) 60%, var(--paper-dark));
+    border:1.5px solid var(--line);
+    border-radius:8px;
+    padding:12px 14px;
+    text-align:center;
+  }
+  .stat .label{ font-size:12px; color:var(--ink-soft); margin-bottom:4px; }
+  .stat .value{ font-family:'Noto Serif Devanagari', serif; font-weight:900; font-size:19px; }
+  .stat.in .value{ color:var(--green); }
+  .stat.out .value{ color:var(--danger); }
+  .stat.net .value{ color:var(--vermilion-dark); }
+
+  /* ===== Ledger table ===== */
+  .ledger-scroll{ overflow-x:auto; border:1.5px solid var(--line); border-radius:8px; }
+  table.ledger{
+    width:100%;
+    border-collapse:collapse;
+    font-size:13.5px;
+    min-width:560px;
+  }
+  table.ledger thead th{
+    background:var(--ink);
+    color:var(--gold-light);
+    font-family:'Noto Serif Devanagari', serif;
+    font-weight:700;
+    text-align:right;
+    padding:10px 8px;
+    position:sticky; top:0;
+  }
+  table.ledger thead th:first-child, table.ledger thead th:nth-child(2), table.ledger thead th:nth-child(3){ text-align:left; }
+  table.ledger tbody td{
+    padding:9px 8px;
+    border-bottom:1px dashed var(--line);
+    text-align:right;
+    vertical-align:top;
+  }
+  table.ledger tbody td:first-child, table.ledger tbody td:nth-child(2), table.ledger tbody td:nth-child(3){ text-align:left; }
+  table.ledger tbody tr:nth-child(odd){ background:rgba(212,160,23,0.05); }
+  table.ledger tbody tr:hover{ background:rgba(181,41,43,0.06); }
+  .amt-in{ color:var(--green); font-weight:700; }
+  .amt-out{ color:var(--danger); font-weight:700; }
+  .empty-row td{ text-align:center !important; color:var(--ink-soft); padding:26px; font-style:italic; }
+
+  .del-btn{
+    border:none; background:none; color:var(--danger); cursor:pointer; font-size:16px;
+  }
+
+  /* ===== Receipt (pavati) ===== */
+  .receipt{
+    background:#fffdf6;
+    border:2px dashed var(--gold);
+    border-radius:6px;
+    padding:16px;
+    position:relative;
+    font-family:'Noto Sans Devanagari', sans-serif;
+  }
+  .receipt-head{
+    display:flex; justify-content:space-between; align-items:flex-start;
+    border-bottom:2px solid var(--ink); padding-bottom:8px; margin-bottom:10px;
+  }
+  .receipt-no{ font-weight:700; color:var(--vermilion-dark); }
+  .receipt-title{ font-family:'Noto Serif Devanagari', serif; font-weight:900; color:var(--vermilion-dark); font-size:18px; }
+  .receipt-row{ display:flex; justify-content:space-between; padding:4px 0; font-size:14px; border-bottom:1px dotted var(--line); }
+  .receipt-row .k{ color:var(--ink-soft); }
+  .receipt-amt{
+    text-align:center; margin-top:12px; padding:10px;
+    background:var(--paper-dark); border-radius:6px;
+    font-family:'Noto Serif Devanagari', serif; font-weight:900; font-size:20px; color:var(--vermilion-dark);
+  }
+  .receipt-perforation{
+    text-align:center; color:var(--line); letter-spacing:4px; margin:14px 0; font-size:12px;
+  }
+
+  .modal-backdrop{
+    position:fixed; inset:0; background:rgba(42,24,16,0.55);
+    display:none; align-items:center; justify-content:center; padding:16px; z-index:50;
+  }
+  .modal-backdrop.show{ display:flex; }
+  .modal{
+    background:var(--paper); max-width:420px; width:100%;
+    border-radius:10px; border:2px solid var(--ink);
+    max-height:88vh; overflow-y:auto;
+    box-shadow:6px 6px 0 rgba(0,0,0,0.2);
+  }
+  .modal-inner{ padding:18px; }
+  .modal-close-row{ text-align:right; }
+
+  footer{
+    text-align:center; padding:20px; color:var(--ink-soft); font-size:12.5px;
+  }
+
+  @media print{
+    body *{ visibility:hidden; }
+    #printArea, #printArea *{ visibility:visible; }
+    #printArea{ position:absolute; top:0; left:0; width:100%; }
+  }
+
+  .hint{ font-size:12px; color:var(--ink-soft); margin-top:-6px; margin-bottom:14px; }

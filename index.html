@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>श्री गणेश मंडळ — पावती पुस्तक</title>
+<!--<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@500;700;900&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">-->
+<link rel="stylesheet" href="index.css">
+
+</head>
+<body>
+
+<div class="topband">
+  <img src="bappa.jpg" alt="श्री गणेश" class="bappa-img">
+  <span class="swastik"> श्री गजानन प्रसन्न </span>
+  <input class="mandal-editable mandal-name" id="mandalName" placeholder="मंडळाचे नाव टाका" value="श्री सार्वजनिक तरुण युवक मंडळ">
+  <br>
+  लक्ष्मी गल्ली हालगा
+  <div class="mandal-sub">पावती पुस्तक — वर्गणी व खर्च नोंदवही</div>
+</div>
+
+<div class="tabs">
+  <button class="tab-btn active" data-tab="receipts">🧾 पावती (वर्गणी)</button>
+  <button class="tab-btn" data-tab="expenses">💸 खर्च</button>
+</div>
+
+<div class="wrap">
+
+  <!-- ============ RECEIPTS TAB ============ -->
+  <div id="tab-receipts">
+
+    <div class="summary-strip">
+      <div class="stat in"><div class="label">एकूण वर्गणी</div><div class="value" id="totalIn">₹0</div></div>
+      <div class="stat"><div class="label">एकूण पावत्या</div><div class="value" id="countIn">0</div></div>
+      <div class="stat"><div class="label">आजची वर्गणी</div><div class="value" id="todayIn">₹0</div></div>
+    </div>
+
+    <div class="card">
+      <h2>नवीन पावती</h2>
+      <div class="field-row">
+        <div class="field">
+          <label>दिनांक</label>
+          <input type="date" id="r_date">
+        </div>
+        <div class="field">
+          <label>पावती क्रमांक</label>
+          <input type="text" id="r_no" readonly>
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label>देणगीदाराचे नाव *</label>
+          <input type="text" id="r_name" placeholder="उदा. श्री. रमेश पाटील">
+        </div>
+        <div class="field">
+          <label>मोबाईल नंबर</label>
+          <input type="tel" id="r_phone" placeholder="ऐच्छिक" maxlength="10">
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label>पत्ता / गल्ली</label>
+          <input type="text" id="r_address" placeholder="ऐच्छिक">
+        </div>
+        <div class="field">
+          <label>रक्कम (₹) *</label>
+          <input type="number" id="r_amount" placeholder="0" min="1">
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label>पैसे कसे मिळाले</label>
+          <select id="r_mode">
+            <option>रोख (Cash)</option>
+            <option>ऑनलाइन / UPI</option>
+            <option>चेक</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>शेरा (टीप)</label>
+          <input type="text" id="r_note" placeholder="ऐच्छिक">
+        </div>
+      </div>
+      <div class="actions-row">
+        <button class="btn btn-primary" onclick="saveReceipt()">✅ पावती जतन करा</button>
+        <button class="btn btn-outline" onclick="resetReceiptForm()">↺ रिकामे करा</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>वर्गणी नोंदवही</h2>
+      <div class="field-row">
+        <div class="field">
+          <label>शोधा (नाव / क्रमांक)</label>
+          <input type="text" id="searchIn" oninput="renderReceipts()" placeholder="टाइप करा...">
+        </div>
+      </div>
+      <div class="ledger-scroll">
+        <table class="ledger">
+          <thead>
+            <tr>
+              <th>क्र.</th><th>दिनांक</th><th>नाव</th><th>पद्धत</th><th>रक्कम</th><th></th>
+            </tr>
+          </thead>
+          <tbody id="receiptsBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ EXPENSES TAB ============ -->
+  <div id="tab-expenses" style="display:none;">
+
+    <div class="summary-strip">
+      <div class="stat out"><div class="label">एकूण खर्च</div><div class="value" id="totalOut">₹0</div></div>
+      <div class="stat net"><div class="label">शिल्लक (जमा - खर्च)</div><div class="value" id="netBalance">₹0</div></div>
+      <div class="stat out"><div class="label">आजचा खर्च</div><div class="value" id="todayOut">₹0</div></div>
+    </div>
+
+    <div class="card">
+      <h2>नवीन खर्च नोंद</h2>
+      <div class="field-row">
+        <div class="field">
+          <label>दिनांक</label>
+          <input type="date" id="e_date">
+        </div>
+        <div class="field">
+          <label>प्रकार</label>
+          <select id="e_category">
+            <option>सजावट / डेकोरेशन</option>
+            <option>पूजा साहित्य</option>
+            <option>ध्वनी / लाइटिंग</option>
+            <option>मंडप</option>
+            <option>प्रसाद / जेवण</option>
+            <option>वाहतूक</option>
+            <option>विसर्जन</option>
+            <option>देणगी परत / इतर</option>
+            <option>इतर</option>
+          </select>
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label>तपशील / कारण *</label>
+          <input type="text" id="e_desc" placeholder="उदा. फुलांची खरेदी">
+        </div>
+        <div class="field">
+          <label>रक्कम (₹) *</label>
+          <input type="number" id="e_amount" placeholder="0" min="1">
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label>कोणी दिले</label>
+          <input type="text" id="e_paidby" placeholder="ऐच्छिक">
+        </div>
+      </div>
+      <div class="actions-row">
+        <button class="btn btn-green" onclick="saveExpense()">✅ खर्च जतन करा</button>
+        <button class="btn btn-outline" onclick="resetExpenseForm()">↺ रिकामे करा</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>खर्च नोंदवही</h2>
+      <div class="field-row">
+        <div class="field">
+          <label>शोधा (तपशील / प्रकार)</label>
+          <input type="text" id="searchOut" oninput="renderExpenses()" placeholder="टाइप करा...">
+        </div>
+      </div>
+      <div class="ledger-scroll">
+        <table class="ledger">
+          <thead>
+            <tr>
+              <th>दिनांक</th><th>प्रकार</th><th>तपशील</th><th>रक्कम</th><th></th>
+            </tr>
+          </thead>
+          <tbody id="expensesBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>🙏 गणपती बाप्पा मोरया — सर्व नोंदी या डिव्हाइसवर सुरक्षित साठवल्या जातात</footer>
+
+<!-- Receipt preview modal -->
+<div class="modal-backdrop" id="receiptModal">
+  <div class="modal">
+    <div class="modal-inner">
+      <div class="modal-close-row">
+        <button class="btn btn-small btn-outline" onclick="closeReceiptModal()">✕ बंद करा</button>
+      </div>
+      <div id="printArea">
+        <div class="receipt" id="receiptPreview"></div>
+      </div>
+      <div class="actions-row" style="margin-top:14px; justify-content:center;">
+        <button class="btn btn-gold" onclick="window.print()">🖨️ प्रिंट करा</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="index.js"></script>
+</body>
+</html>
